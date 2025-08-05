@@ -1,0 +1,57 @@
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class FileHandler {
+
+    private static final String FILE_NAME = "MY PY PROJECT.txt";
+
+    public static void main(String[] args) {
+        // Write to the file
+        writeToFile("Hello, World!\nThis is a sample text file.");
+
+        // Read from the file
+        readFromFile();
+
+        // Modify the file
+        appendToFile("\nThis line has been added.");
+        
+        // Read the modified file
+        readFromFile();
+    }
+
+    // Method to write to a file
+    public static void writeToFile(String content) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
+            writer.write(content);
+            System.out.println("Content written to file.");
+        } catch (IOException e) {
+            System.err.println("Error writing to file: " + e.getMessage());
+        }
+    }
+
+    // Method to read from a file
+    public static void readFromFile() {
+        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {
+            String line;
+            System.out.println("Reading from file:");
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading from file: " + e.getMessage());
+        }
+    }
+
+    // Method to append to a file
+    public static void appendToFile(String content) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME, true))) {
+            writer.write(content);
+            System.out.println("Content appended to file.");
+        } catch (IOException e) {
+            System.err.println("Error appending to file: " + e.getMessage());
+        }
+    }
+}
